@@ -18,6 +18,7 @@ Installs the Salt minion from the official Salt Project repository (apt/dnf) or 
 The minion is installed when `/usr/bin/salt-minion` does not exist, or with `salt_minion_force_install`. Its configuration file is only managed when `salt_minion_confighost` is true.
 
 ## Requirements
+
 - With `salt_master_update_keys: true`: Ansible must be able to run commands on the Salt master (`salt_master_ip`), with enough rights for `salt-key`
 
 ## Supported platforms
@@ -33,6 +34,19 @@ The minion is installed when `/usr/bin/salt-minion` does not exist, or with `sal
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
+
+### Source of the files
+
+| Variable | Default | Description |
+|----------|---------|--------------|
+| `salt_minion_repo_deb_url` | official URL | Debian family: repository of the packages. |
+| `salt_minion_repo_rpm_url` | official URL | RedHat family: repository of the packages. |
+| `salt_minion_repo_key_url` | official URL | Key of the repository. |
+| `salt_minion_bootstrap_url` | official URL | Bootstrap script. |
+| `salt_minion_bootstrap_options` | `""` | Arguments of the bootstrap script, to use a mirror for example. |
+| `salt_minion_install_origin` | `internet` | `internet`: download, `local`: copy the file from the controller. |
+| `salt_minion_local_files` | see defaults | Source archive on the controller, used when `salt_minion_install_origin` is `local`. Its checksum is not verified. |
+| `salt_minion_bootstrap_local_files` | see defaults | Bootstrap script on the controller, used when `salt_minion_install_origin` is `local`. |
 
 ### Install
 
@@ -78,7 +92,7 @@ Internal variables (`vars/`): bootstrap script URL, minion path, owner and group
 
 ## Generated files layout
 
-```
+```text
 /etc/salt/minion                         (when salt_minion_confighost is true)
 /etc/salt/minion_id                      (bootstrap method, link to /etc/hostname)
 /etc/apt/keyrings/salt-archive-2023.asc  (repo method, Debian family)
