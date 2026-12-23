@@ -7,7 +7,7 @@ salt_minion_pkg_name: "salt-minion"
 # Used for boostrap and src only: repo installs the latest version
 # due to breaking changes https://saltproject.io/blog/salt-project-package-repo-migration-and-guidance/
 # older version than 3006.* can't be installed via bootstrap or repo, use src mode instead
-salt_minion_version: "3006.1"
+salt_minion_version: "3008.7"
 
 ## install src
 salt_minion_packages:

@@ -55,7 +55,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `salt_minion_install_method` | `repo` | `repo` (Salt Project repository, latest version) or `bootstrap` (official script, `salt_minion_version`). `src` exists but does not work. |
 | `salt_minion_force_install` | `false` | Run the installation even if the minion is present. With `bootstrap`, the package is removed first and `salt_minion_version` installed. |
 | `salt_minion_pkg_name` | `salt-minion` | Package name. |
-| `salt_minion_version` | `3006.1` | Version installed by `bootstrap` (3006 or later). **No effect with `repo`.** |
+| `salt_minion_version` | `3008.7` | Version installed by `bootstrap` (3006 or later). **No effect with `repo`.** |
 | `salt_minion_temp_dir` | `/tmp` | Parent of the temporary directory used by `bootstrap`. |
 | `salt_minion_packages / salt_minion_tgz / salt_minion_tgz_url` | see defaults/main.yml | Only used by the `src` method. |
 
